@@ -1,0 +1,44 @@
+# .NET build files
+**/bin/
+**/obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Testing
+TestResults/
+coverage/
+*.trx
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+appsettings.json
+appsettings.Development.json
+appsettings.Production.json
+secrets.json
+*.pfx
+*.pem
+
+# Database files
+*.mdf
+*.ldf
+*.bak
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+*.pfx
+*.key
+npm-debug.log*

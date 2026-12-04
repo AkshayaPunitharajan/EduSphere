@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="schoolApp">
+<head>
+  <meta charset="utf-8">
+  <title>EduSphere | Course Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body ng-controller="NavController as nav">
+  <div class="shell" ng-cloak ng-class="{'guest': !nav.isAuthenticated()}">
+    <aside ng-if="nav.isAuthenticated()" class="sidebar">
+      <div class="brand"><span class="logo">E</span> EduSphere</div><small>LEARNING WORKSPACE</small>
+      <a href="#!/courses" class="navlink">▦ &nbsp; Course dashboard</a>
+      <a href="#!/my-courses" class="navlink" ng-if="nav.role() === 'Student'">▤ &nbsp; My Courses</a>
+      <a href="#!/students" class="navlink" ng-if="nav.role() === 'Teacher'">♙ &nbsp; Student Management</a>
+      <a href="#!/categories" class="navlink" ng-if="nav.role() === 'Teacher'">▦ &nbsp; Course Categories</a>
+      <a href="#!/announcements" class="navlink">◉ &nbsp; Announcements</a>
+      <a href="#!/analytics" class="navlink">▥ &nbsp; Analytics</a>
+      <a href="#!/profile" class="navlink">◉ &nbsp; My profile</a>
+      <div class="sidebar-bottom"><small>{{nav.role()}} portal</small><button class="navlink" ng-click="nav.logout()">↪ &nbsp; Sign out</button></div>
+    </aside>
+    <main><header ng-if="nav.isAuthenticated()" class="topbar"><span>Workspace / {{nav.role()}}</span><span class="identity">{{nav.name()}} <b>{{nav.role()}}</b></span></header><ng-view></ng-view></main>
+  </div>
+  <script src="node_modules/angular/angular.min.js"></script>
+  <script src="node_modules/angular-route/angular-route.min.js"></script>
+  <script src="app/core.js"></script>
+  <script src="app/services/authService.js"></script>
+  <script src="app/services/courseService.js"></script>
+  <script src="app/services/enrollmentService.js"></script>
+  <script src="app/services/categoryService.js"></script>
+  <script src="app/controllers/courseController.js"></script>
+  <script src="app/controllers/enrollmentController.js"></script>
+  <script src="app/controllers/studentController.js"></script>
+  <script src="app/controllers/categoryController.js"></script>
+
+  <script src="app/controllers/loginController.js"></script>
+  <script src="app/controllers/registerController.js"></script>
+  <script src="app/controllers/workspaceController.js"></script>
+  <script src="app/app.js"></script>
+</body>
+</html>

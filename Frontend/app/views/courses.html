@@ -1,0 +1,34 @@
+<section class="page"><p class="eyebrow">LEARNING / OVERVIEW</p><div class="section-head"><h1>Course dashboard</h1><button type="button" class="btn-export" ng-if="vm.isTeacher()" ng-click="vm.export()" ng-disabled="vm.loading || !vm.courses.length">Export CSV</button></div><p class="muted">{{vm.isTeacher() ? 'Manage your course catalogue and credits.' : 'Explore available courses and plan your learning.'}}</p>
+<div class="stats"><div class="panel" ng-if="vm.isStudent()"><small>MY ENROLLMENTS</small><strong>{{vm.enrollmentReady ? vm.enrollments.length : "—"}}</strong></div><div class="panel"><small>COURSES AVAILABLE</small><strong>{{vm.courses.length}}</strong></div><div class="panel"><small>TOTAL CREDITS</small><strong>{{vm.totalCredits()}}</strong></div><div class="panel"><small>YOUR ACCESS</small><strong class="role">{{vm.isTeacher() ? 'Teacher' : 'Student'}}</strong></div></div>
+<div class="alert alert-danger" ng-if="vm.error">{{vm.error}}</div>
+<div class="alert alert-success" ng-if="vm.message">{{vm.message}}</div>
+<p ng-if="vm.loading">Loading…</p>
+
+<!-- Teacher only: create / update form -->
+<form class="course-form panel" ng-if="vm.isTeacher()" ng-submit="vm.save()">
+  <h3>{{vm.editing ? 'Edit course' : 'Add course'}}</h3>
+  <input name="title" placeholder="Title" ng-model="vm.form.title" required>
+  <textarea name="description" placeholder="Description" ng-model="vm.form.description"></textarea>
+  <input name="credits" type="number" min="1" max="10" placeholder="Credits" ng-model="vm.form.credits" required>
+  <select ng-model="vm.form.categoryId" ng-options="c.id as c.name for c in vm.categories"><option value="">Uncategorized</option></select><button type="submit" class="btn-save">{{vm.editing ? 'Update' : 'Create'}}</button>
+  <button type="button" class="btn-cancel" ng-if="vm.editing" ng-click="vm.cancel()">Cancel</button>
+</form>
+
+<div class="panel catalogue"><div class="section-head"><h2>Course catalogue</h2></div>
+<div class="filters"><select ng-model="vm.categoryFilter" ng-options="c.id as c.name for c in vm.categories" ng-change="vm.page=1"><option value="">All categories</option></select><input aria-label="Search courses" placeholder="Search title or description" ng-model="vm.query" ng-change="vm.page=1"><select aria-label="Filter credits" ng-model="vm.creditFilter" ng-change="vm.page=1"><option value="">All credits</option><option ng-repeat="n in [1,2,3,4,5,6,7,8,9,10]" value="{{n}}">{{n}} credits</option></select><select aria-label="Sort courses" ng-model="vm.sort" ng-change="vm.page=1"><option value="title">Title A–Z</option><option value="-title">Title Z–A</option><option value="-credits">Highest credits</option></select></div><div class="table-scroll"><table>
+  <thead>
+    <tr><th>Title</th><th>Description</th><th>Credits</th><th>Category</th><th ng-if="vm.isStudent()">Enrollment</th><th ng-if="vm.isTeacher()">Actions</th></tr>
+  </thead>
+  <tbody>
+    <tr class="course-row" ng-repeat="c in (vm.courses | filter:vm.matches | orderBy:vm.sort | limitTo:vm.pageSize:(vm.page-1)*vm.pageSize) track by c.id">
+      <td>{{c.title}}</td><td>{{c.description}}</td><td>{{c.credits}}</td><td>{{vm.categoryName(c.categoryId)}}</td><td ng-if="vm.isStudent()"><button class="btn-enroll" ng-if="!vm.isEnrolled(c.id)" ng-disabled="!vm.enrollmentReady || vm.enrolling" ng-click="vm.enroll(c)">Enroll Now</button><span class="enrolled-badge" ng-if="vm.isEnrolled(c.id)">✓ Enrolled</span></td>
+      <!-- Teacher only: edit / delete -->
+      <td ng-if="vm.isTeacher()">
+        <button class="btn-edit" ng-click="vm.edit(c)">Edit</button>
+        <button class="btn-delete" ng-click="vm.confirmRemove(c)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table></div><p class="muted" ng-if="!vm.loading && !(vm.courses | filter:vm.matches).length">No matching courses.</p><div class="section-head"><span class="muted">{{(vm.courses | filter:vm.matches).length}} matching courses · Page {{vm.page}}</span><div><button ng-disabled="vm.page <= 1" ng-click="vm.page=vm.page-1">Previous</button> <button ng-disabled="vm.page*vm.pageSize >= (vm.courses | filter:vm.matches).length" ng-click="vm.page=vm.page+1">Next</button></div></div></div>
+<p class="empty" ng-if="!vm.loading && !vm.courses.length && !vm.error">No courses yet.</p>
+</section>

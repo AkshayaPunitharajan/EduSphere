@@ -1,0 +1,1 @@
+angular.module('schoolApp.core').factory('CategoryService',['$http','API_URL',function(h,u){u+='/Categories';return {getAll:function(){return h.get(u);},save:function(c){return c.id?h.put(u+'/'+c.id,{name:c.name}):h.post(u,{name:c.name});},remove:function(id){return h.delete(u+'/'+id);}};}]);

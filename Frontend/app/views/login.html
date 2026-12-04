@@ -1,0 +1,11 @@
+<div class="auth-layout"><div class="auth-art"><div class="brand"><span class="logo">E</span> EduSphere</div><p class="eyebrow">YOUR LEARNING WORKSPACE</p><h2>Make learning<br>move forward.</h2><p>Explore courses, manage your curriculum and build your future.</p><div class="art-orbit"></div></div><section class="auth-card"><p class="eyebrow">WELCOME TO EDUSPHERE</p><h1>Login</h1>
+<div class="alert alert-danger" ng-if="vm.error">{{vm.error}}</div>
+<form ng-submit="vm.login()">
+  <input type="email" placeholder="Email" ng-model="vm.credentials.email" required>
+  <input type="password" placeholder="Password" ng-model="vm.credentials.password" required>
+  <button type="submit">Log in</button>
+</form>
+<p>
+    Don't have an account?
+    <a href="#!/register">Register here</a>
+</p></section></div>
