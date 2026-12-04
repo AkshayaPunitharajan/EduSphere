@@ -3,7 +3,7 @@
 
   // Core module: constants, HTTP interceptor. Services register themselves on it.
   angular.module('schoolApp.core', [])
-    .constant('API_URL', 'https://localhost:56822/api')
+    .constant('API_URL', 'https://localhost:44350/api')
     .factory('AuthInterceptor', AuthInterceptor)
     .config(['$httpProvider', function ($httpProvider) {
       $httpProvider.interceptors.push('AuthInterceptor');
